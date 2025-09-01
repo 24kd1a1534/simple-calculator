@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+.calculator {
+    background-color: #333;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 320px;
+    padding: 20px;
+}
+
+.display {
+    background-color: #fff;
+    color: #333;
+    font-size: 2em;
+    text-align: right;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    background-color: #666;
+    color: white;
+    border: none;
+    padding: 20px;
+    font-size: 1.5em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #888;
+}
+
+.operator {
+    background-color: #ff9500;
+}
+
+.operator:hover {
+    background-color: #ffaa33;
+}
+
+.equals {
+    background-color: #2196F3;
+    grid-column: span 2;
+}
+
+.equals:hover {
+    background-color: #42a5f5;
+}
+
+.clear {
+    background-color: #f44336;
+}
+
+.clear:hover {
+    background-color: #ef5350;
+}
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">0</div>
+        <div class="buttons">
+            <button class="btn clear">C</button>
+            <button class="btn operator">/</button>
+            <button class="btn operator">×</button>
+            <button class="btn operator">-</button>
+            <button class="btn">7</button>
+            <button class="btn">8</button>
+            <button class="btn">9</button>
+            <button class="btn operator">+</button>
+            <button class="btn">4</button>
+            <button class="btn">5</button>
+            <button class="btn">6</button>
+            <button class="btn">1</button>
+            <button class="btn">2</button>
+            <button class="btn">3</button>
+            <button class="btn">0</button>
+            <button class="btn">.</button>
+            <button class="btn equals">=</button>
+        </div>
+    </div>
+    <script>
+    const display = document.querySelector('.display');
+    const buttons = document.querySelectorAll('.btn');
+
+    let current = '0';
+    let previous = '';
+    let operator = '';
+
+    function updateDisplay() {
+        if (previous && operator) {
+            display.textContent = `${previous} ${operator} ${current}`;
+        } else {
+            display.textContent = current;
+        }
+    }
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const value = button.textContent;
+
+            if (value === 'C') {
+                current = '0';
+                previous = '';
+                operator = '';
+            } else if (value === '=') {
+                if (previous && operator) {
+                    let op = operator === '×' ? '*' : operator;
+                    current = eval(previous + op + current).toString();
+                    previous = '';
+                    operator = '';
+                }
+            } else if (['+', '-', '×', '/'].includes(value)) {
+                if (current !== '0') {
+                    previous = current;
+                    operator = value;
+                    current = '0';
+                }
+            } else {
+                current = current === '0' ? value : current + value;
+            }
+
+            updateDisplay();
+        }) ;
+    });
+</script>
+</body>
+</html>
